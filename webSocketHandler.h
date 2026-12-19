@@ -6,7 +6,7 @@
 #include "GlobalConfig.h"
 
 extern CRGB leds[];
-extern const uint16_t NUM_LEDS;
+extern uint16_t NUM_LEDS;
 extern DeviceConfig cfg;
 
 void onWebSocketEvent(uint8_t num, WStype_t type, uint8_t* payload, size_t length) {

@@ -3,7 +3,7 @@
 #include "GlobalConfig.h"
 
 extern CRGB leds[];
-extern const uint16_t NUM_LEDS;
+extern uint16_t NUM_LEDS;
 extern DeviceConfig cfg;
 
 void rainbowARGB(int delay) {
@@ -61,7 +61,7 @@ void thunder(int delay) {
 void gradient(int delay) {
   static int lastChange;
   static int offset;
-  CRGB gradientColors[NUM_LEDS];
+  static CRGB gradientColors[MAX_LEDS];
   fill_gradient_RGB(gradientColors, NUM_LEDS, cfg.ledsColor, cfg.gradientColor, cfg.ledsColor);
   if (lastChange + delay < millis()) {
     for (int i = 0; i < NUM_LEDS; i++) {

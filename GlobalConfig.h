@@ -4,6 +4,8 @@
 #include <FastLED.h>
 #include <Preferences.h>
 
+#define MAX_LEDS 119  // size of the LED buffer; the largest strip in use
+
 struct DeviceConfig {
   short ledMode = 0;
   bool ledStatus = true;
