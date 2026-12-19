@@ -6,7 +6,7 @@ import httpx
 import keyboard
 
 # Set here your ESP32 IPs
-ESP_IPS = ["10.0.1.18", "10.0.1.20", "10.0.1.21"]
+ESP_IPS = ["10.0.1.18", "10.0.4.9", "10.0.4.10"]
 CHUNK = 1024
 sensitivity_divider = 500 
 # ---------------------
