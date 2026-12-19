@@ -1,13 +1,23 @@
 #ifndef HTML_RESPONSE_H
 #define HTML_RESPONSE_H
 
+#include <WiFi.h>
 #include "GlobalConfig.h"
 
+// The first three fields are what older clients (iOS app, HA) read; keep them first.
 String getStatusJSON(DeviceConfig &config) {
     String json = "{";
     json += "\"ledStatus\":" + String(config.ledStatus ? "true" : "false") + ",";
     json += "\"ledMode\":" + String(config.ledMode) + ",";
-    json += "\"isNightModeOn\":" + String(config.isNightModeOn ? "true" : "false");
+    json += "\"isNightModeOn\":" + String(config.isNightModeOn ? "true" : "false") + ",";
+    json += "\"brightness\":" + String(config.brightness) + ",";
+    json += "\"nightBrightness\":" + String(config.nightModeBrighness) + ",";
+    json += "\"r\":" + String(config.ledsColor.r) + ",";
+    json += "\"g\":" + String(config.ledsColor.g) + ",";
+    json += "\"b\":" + String(config.ledsColor.b) + ",";
+    json += "\"warningEnabled\":" + String(config.warningStatus ? "true" : "false") + ",";
+    json += "\"rssi\":" + String(WiFi.RSSI()) + ",";
+    json += "\"uptime\":" + String(millis() / 1000);
     json += "}";
     return json;
 }
